@@ -98,7 +98,8 @@ if (NOT FLATPAK)
 endif()
 
 get_property(_is_multi GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
-
+option(ORCA_DEPS_LOCAL_SOURCES "Use local source checkouts instead of downloading" TRUE)
+message(STATUS "OrcaSlicer deps local sources: ${ORCA_DEPS_LOCAL_SOURCES}")
 if (_is_multi)
     option(DEP_DEBUG "Build debug variants (only applicable on Windows)" OFF)
     option(ORCA_INCLUDE_DEBUG_INFO "Includes debug information in a release build (like RelWithDebInfo) in a way that works with multi-configuration generators and incompatible dependencies. DEP_DEBUG option takes priority over this." OFF)

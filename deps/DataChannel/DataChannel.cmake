@@ -12,6 +12,10 @@ if (FLATPAK)
     set(_datachannel_source
         SOURCE_DIR ${DEP_DOWNLOAD_DIR}/DataChannel
     )
+elseif (ORCA_DEPS_LOCAL_SOURCES)
+    set(_datachannel_source
+        SOURCE_DIR "D:/Slicer_Offline/src/dep_DataChannel"
+    )
 else()
     set(_datachannel_source
         GIT_REPOSITORY https://github.com/paullouisageneau/libdatachannel.git

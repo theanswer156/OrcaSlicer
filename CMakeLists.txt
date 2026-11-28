@@ -165,6 +165,11 @@ if(FLATPAK AND NOT ORCA_BUNDLED_UV_EXECUTABLE AND EXISTS "${ORCA_UV_FLATPAK_BINA
     set(ORCA_BUNDLED_UV_EXECUTABLE "${ORCA_UV_FLATPAK_BINARY}")
 endif()
 
+if(NOT ORCA_BUNDLED_UV_EXECUTABLE AND EXISTS "D:/Slicer_Offline/uv/uv.exe")
+    message(STATUS "Using local uv: D:/Slicer_Offline/uv/uv.exe")
+    set(ORCA_BUNDLED_UV_EXECUTABLE "D:/Slicer_Offline/uv/uv.exe")
+endif()
+
 if(NOT ORCA_BUNDLED_UV_EXECUTABLE)
     if(NOT EXISTS "${ORCA_UV_BINARY}")
         # Select uv by TARGET arch. On macOS universal builds each leg sets a single
