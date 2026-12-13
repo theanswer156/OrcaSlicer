@@ -12,6 +12,12 @@ if (FLATPAK)
     set(_datachannel_source
         SOURCE_DIR ${DEP_DOWNLOAD_DIR}/DataChannel
     )
+elseif (EXISTS "${DEP_GIT_SOURCE_DIR}/DataChannel/CMakeLists.txt")
+    # Same idea as the Flatpak branch, for a machine that cannot reach GitHub: a seeded checkout
+    # stands in for the clone. See docs/conan-deps.md.
+    set(_datachannel_source
+        SOURCE_DIR "${DEP_GIT_SOURCE_DIR}/DataChannel"
+    )
 else()
     set(_datachannel_source
         GIT_REPOSITORY https://github.com/paullouisageneau/libdatachannel.git

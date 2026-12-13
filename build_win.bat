@@ -72,6 +72,7 @@ call :add_arg no_gettext bool "" no-gettext "Skip regenerating the translations"
 call :add_arg install_slicer bool i install "Install into the build tree's OrcaSlicer folder"
 call :add_arg jobs string j jobs "Limit the build to N parallel jobs"
 call :add_arg clean bool c clean "Remove the trees this run builds, deps with -d, slicer with -s"
+call :add_arg conan bool "" conan "Refill the dependency download cache from the Conan cache before -d (see docs/conan-deps.md)"
 
 call :add_section "Paths and extra arguments"
 call :add_arg deps_dir string "" deps-dir "Dependency tree to build in or use, instead of the one named for this build"
@@ -402,6 +403,9 @@ if "%use_ninja%" == "ON" (
 call :resolve_clang_cl
 %repeat_error%
 
+call :check_clang_toolset
+%repeat_error%
+
 if "%using_ninja%" == "ON" (
 	if "%use_clang_cl%" == "ON" (
 		REM Quoted, because the resolved path has spaces in it.
@@ -644,6 +648,29 @@ if "%build_deps%" == "ON" (
         %error_check%
     )
 
+    REM Put back the sources an earlier run cached in Conan, so a fresh download
+    REM directory does not mean fetching thirty archives and two repositories from
+    REM GitHub again. Exit code 2 means some sources are still missing; those are
+    REM simply downloaded, so that is a warning rather than a failure.
+    if "%conan%" == "ON" (
+        where python >nul 2>nul
+        if errorlevel 1 (
+            set "die_reason=--conan needs Python on PATH: scripts\conan_deps.py is a Python script."
+            set "die_hint=Install Python 3, or build without --conan and let the deps build download its sources."
+            set rc=1
+            goto :die
+        )
+        call :print_and_run python "%WP%\scripts\conan_deps.py" seed
+        set "conan_rc=!errorlevel!"
+        if "!conan_rc!" == "2" (
+            echo Warning: not every dependency source is cached; the missing ones will be downloaded.
+        ) else if not "!conan_rc!" == "0" (
+            set "die_hint=See docs\conan-deps.md. Without --conan the deps build downloads the sources itself."
+            set "rc=!conan_rc!"
+            goto :die
+        )
+    )
+
     if not "!cache_args!" == "" (
         set "deps_args=!deps_args! !cache_args!"
     )
@@ -728,6 +755,15 @@ if "%build_slicer%" == "ON" (
     if not "!cache_args!" == "" (
         REM Relative debug paths as well, so another tree can reuse the objects.
         set "slicer_args=!slicer_args! !cache_args! -DSLIC3R_RELATIVE_DEBUG_PATHS=ON"
+    )
+
+    REM CMakeLists downloads uv while configuring when it has none. A copy seeded
+    REM from Conan is used instead, so configuring needs no network. An explicit
+    REM -DORCA_BUNDLED_UV_EXECUTABLE in ORCA_SLICER_CMAKE_ARGS still wins: it is
+    REM passed after this.
+    if exist "%WP%\deps\DL_CACHE\tools\uv\uv.exe" (
+        set "SEEDED_UV=%WP:\=/%/deps/DL_CACHE/tools/uv/uv.exe"
+        set "slicer_args=!slicer_args! -DORCA_BUNDLED_UV_EXECUTABLE=!SEEDED_UV!"
     )
 
     REM Configuring against a tree that was never built fails deep inside
@@ -1252,6 +1288,44 @@ REM so a standalone LLVM already there shadows it. Name a full path.
 	endlocal & set "clang_exe=%found:\=/%"
 
 	exit /b 0
+
+REM check_clang_toolset - the Visual Studio generator builds clang-cl through its
+REM own ClangCL platform toolset, which arrives with the Clang component. Without
+REM it MSBuild rejects the toolset and CMake reports that as a localized failure
+REM about VCTargetsPath, which names neither clang nor the missing component.
+:check_clang_toolset
+	if not "%use_clang_cl%" == "ON" exit /b 0
+	if "%using_ninja%" == "ON" exit /b 0
+	REM Only a configure probes the toolset, and choosing the compiler must not
+	REM fail when nothing is going to be configured.
+	if "%no_configure%" == "ON" exit /b 0
+	if "%build_deps%%build_slicer%" == "" exit /b 0
+
+	setlocal
+
+	REM Keyed on the host, like resolve_clang_cl: the x64 compiler cross-compiles.
+	set "llvm_host=x64"
+	if /I "%PROCESSOR_ARCHITECTURE%" == "ARM64" set "llvm_host=ARM64"
+
+	set "found="
+	%VSWHERE% -nologo >nul 2>nul
+	if !errorlevel! == 0 (
+		for /f "tokens=*" %%i in ('%VSWHERE% -nologo -products * -latest -property resolvedInstallationPath') do (
+			if exist "%%i\VC\Tools\Llvm\!llvm_host!\bin\clang-cl.exe" set "found=%%i\VC\Tools\Llvm\!llvm_host!\bin\clang-cl.exe"
+		)
+	)
+
+	if not "!found!" == "" (
+		endlocal
+		exit /b 0
+	)
+
+	echo Visual Studio has no ClangCL toolset: -l without -x builds through it, and
+	echo it needs the C++ Clang Compiler component. Add it with
+	echo     %script_name% --install-vs ide -l
+	echo or build with a standalone clang-cl through Ninja: -l -x --clang-path ^<clang-cl.exe^>.
+	endlocal
+	exit /b 1
 
 REM clean_tree <path> - remove a build tree, refusing anything that is not
 REM one. Nothing here should ever fire; it is a floor under a bug that

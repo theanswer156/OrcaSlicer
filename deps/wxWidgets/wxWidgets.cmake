@@ -41,14 +41,25 @@ else ()
     set(_wx_precomp ON)
 endif ()
 
+# A local checkout, complete with its submodules, replaces the clone when one has been seeded
+# (scripts/conan_deps.py put it there). The checkout is used as it is, so keeping it at the
+# pinned revision is up to whoever seeded it; see docs/conan-deps.md.
+if (EXISTS "${DEP_GIT_SOURCE_DIR}/wxWidgets/CMakeLists.txt")
+    set(_wx_source SOURCE_DIR "${DEP_GIT_SOURCE_DIR}/wxWidgets")
+else ()
+    set(_wx_source
+        GIT_REPOSITORY "https://github.com/OrcaSlicer/Orca-deps-wxWidgets"
+        GIT_TAG 89844cb1f80b17a5916d5274cd88317cac3e2a3c
+        # A shallow clone fetches only the branch head, so checking out a pinned commit fails once the
+        # branch moves past it.
+        GIT_SHALLOW OFF
+        GIT_SUBMODULES 3rdparty/catch 3rdparty/pcre 3rdparty/libwebp
+    )
+endif ()
+
 orcaslicer_add_cmake_project(
     wxWidgets
-    GIT_REPOSITORY "https://github.com/OrcaSlicer/Orca-deps-wxWidgets"
-    GIT_TAG 89844cb1f80b17a5916d5274cd88317cac3e2a3c
-    # A shallow clone fetches only the branch head, so checking out a pinned commit fails once the
-    # branch moves past it.
-    GIT_SHALLOW OFF
-    GIT_SUBMODULES 3rdparty/catch 3rdparty/pcre 3rdparty/libwebp
+    ${_wx_source}
     DEPENDS ${PNG_PKG} ${ZLIB_PKG} ${EXPAT_PKG} ${JPEG_PKG}
     CMAKE_ARGS
         -DwxBUILD_PRECOMP=${_wx_precomp}

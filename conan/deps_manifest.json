@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "comment": [
+    "Pinned sources of the OrcaSlicer dependency superbuild (deps/), cached in a Conan package so a",
+    "deps build does not have to reach GitHub every time. deps/CMakeLists.txt and deps/<name>/<name>.cmake",
+    "stay the source of truth for the build; this file only mirrors the URLs and hashes they use.",
+    "Regenerate after bumping a dependency: python scripts/conan_deps.py regen",
+    "See docs/conan-deps.md."
+  ],
+  "items": [
+    {
+      "name": "Assimp",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/Assimp/Assimp.cmake",
+      "url": "https://github.com/assimp/assimp/archive/refs/tags/v5.4.3.tar.gz",
+      "sha256": "66dfbaee288f2bc43172440a55d0235dfc7bf885dda6435c038e8000e79582cb",
+      "filename": "v5.4.3.tar.gz"
+    },
+    {
+      "name": "AsyncMqtt",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/AsyncMqtt/AsyncMqtt.cmake",
+      "url": "https://github.com/redboltz/async_mqtt/archive/refs/tags/10.3.1.tar.gz",
+      "sha256": "0d4796534d1db9fcf948393d46aae9aa636aab3a2eb44843868358623363ae1c",
+      "filename": "10.3.1.tar.gz"
+    },
+    {
+      "name": "Boost",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/Boost/Boost.cmake",
+      "url": "https://github.com/boostorg/boost/releases/download/boost-1.84.0/boost-1.84.0.tar.gz",
+      "sha256": "4d27e9efed0f6f152dc28db6430b9d3dfb40c0345da7342eaa5a987dde57bd95",
+      "filename": "boost-1.84.0.tar.gz"
+    },
+    {
+      "name": "Cereal",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/Cereal/Cereal.cmake",
+      "url": "https://github.com/USCiLab/cereal/archive/refs/tags/v1.3.0.zip",
+      "sha256": "71642cb54658e98c8f07a0f0d08bf9766f1c3771496936f6014169d3726d9657",
+      "filename": "v1.3.0.zip"
+    },
+    {
+      "name": "CGAL",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/CGAL/CGAL.cmake",
+      "url": "https://github.com/CGAL/cgal/releases/download/v6.2.1/CGAL-6.2.1.zip",
+      "sha256": "eebd737d9b7f0199647ba5c1f9f6c7a3d0651aacef9c2fd4dedc52da6c25edbe",
+      "filename": "CGAL-6.2.1.zip"
+    },
+    {
+      "name": "CURL",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/CURL/CURL.cmake",
+      "url": "https://github.com/curl/curl/archive/refs/tags/curl-8_23_0.zip",
+      "sha256": "4f443969ea4ea6ccb5ac984488683bb92384bc4df0affa3938ce77f20b30d853",
+      "filename": "curl-8_23_0.zip"
+    },
+    {
+      "name": "DataChannel",
+      "kind": "git",
+      "platforms": ["win64"],
+      "cmake": "deps/DataChannel/DataChannel.cmake",
+      "url": "https://github.com/paullouisageneau/libdatachannel.git",
+      "ref": "v0.24.5"
+    },
+    {
+      "name": "Draco",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/Draco/Draco.cmake",
+      "url": "https://github.com/google/draco/archive/refs/tags/1.5.7.zip",
+      "sha256": "27b72ba2d5ff3d0a9814ad40d4cb88f8dc89a35491c0866d952473f8f9416b77",
+      "filename": "1.5.7.zip"
+    },
+    {
+      "name": "Eigen",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/Eigen/Eigen.cmake",
+      "url": "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.zip",
+      "sha256": "0dbb1f9e3aaad66f352c03227d8c983f6f0b49e0b07e71a7300f4abcc01aee12",
+      "filename": "eigen-5.0.1.zip"
+    },
+    {
+      "name": "EXPAT",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/EXPAT/EXPAT.cmake",
+      "url": "https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.gz",
+      "sha256": "5466a341f9c692ef7a958a6881311be597f8e1ce345984cf78414f54793dea4c",
+      "filename": "expat-2.10.0.tar.gz"
+    },
+    {
+      "name": "FFMPEG",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/FFMPEG/FFMPEG.cmake",
+      "url": "https://github.com/Noisyfox/FFmpeg-Builds-Orca/releases/download/autobuild-2026-09-18-16-50/ffmpeg-n7.0.3-33-g887d4b4919-win64-orca-shared-7.0.zip",
+      "sha256": "85da19daf198f5548259d8aabb349db84997a3f6e6886d8d7764114add9c6dae",
+      "filename": "ffmpeg-n7.0.3-33-g887d4b4919-win64-orca-shared-7.0.zip"
+    },
+    {
+      "name": "GLFW",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/GLFW/GLFW.cmake",
+      "url": "https://github.com/glfw/glfw/archive/refs/tags/3.4.zip",
+      "sha256": "a133ddc3d3c66143eba9035621db8e0bcf34dba1ee9514a9e23e96afd39fd57a",
+      "filename": "3.4.zip"
+    },
+    {
+      "name": "JPEG",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/JPEG/JPEG.cmake",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/archive/refs/tags/3.2.0.zip",
+      "sha256": "1b4c2cb6cba1ca5e53b9e85eeeab02154cab4b70894c96e97a9c747a26d19d63",
+      "filename": "3.2.0.zip"
+    },
+    {
+      "name": "NLopt",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/NLopt/NLopt.cmake",
+      "url": "https://github.com/stevengj/nlopt/archive/v2.5.0.tar.gz",
+      "sha256": "c6dd7a5701fff8ad5ebb45a3dc8e757e61d52658de3918e38bab233e7fd3b4ae",
+      "filename": "v2.5.0.tar.gz"
+    },
+    {
+      "name": "OCCT",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/OCCT/OCCT.cmake",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V8_0_1.zip",
+      "sha256": "7c033d917ee8f040c0512d289dcc5f02c148889d5bac17c3e25639accb44f0da",
+      "filename": "V8_0_1.zip"
+    },
+    {
+      "name": "OpenCV",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/OpenCV/OpenCV.cmake",
+      "url": "https://github.com/opencv/opencv/archive/refs/tags/4.14.0.tar.gz",
+      "sha256": "ee8fb9b30eb60850431b4656447080e3737b56e45719c92b67f245950609f86e",
+      "filename": "4.14.0.tar.gz"
+    },
+    {
+      "name": "OpenSSL",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/OpenSSL/OpenSSL.cmake",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz",
+      "sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+      "filename": "openssl-3.5.9.tar.gz"
+    },
+    {
+      "name": "PNG",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/PNG/PNG.cmake",
+      "url": "https://github.com/glennrp/libpng/archive/refs/tags/v1.6.59.zip",
+      "sha256": "6fd97a1e5e2ac55cec0a538a9800a351eb3844086736291844ebd12db72ba433",
+      "filename": "v1.6.59.zip"
+    },
+    {
+      "name": "Qhull",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/Qhull/Qhull.cmake",
+      "url": "https://github.com/qhull/qhull/archive/v8.0.2.zip",
+      "sha256": "a378e9a39e718e289102c20d45632f873bfdc58a7a5f924246ea4b176e185f1e",
+      "filename": "v8.0.2.zip"
+    },
+    {
+      "name": "SLVS",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/SLVS/SLVS.cmake",
+      "url": "https://github.com/JacobStoren/SolveSpaceLib/archive/4d8704523e4bf212fadf5189f92484244f670fea.zip",
+      "sha256": "1c4bdde9c3c6ef20ea4b50b73601de56769f2eb131b36927d7c6489f102e6c30",
+      "filename": "4d8704523e4bf212fadf5189f92484244f670fea.zip"
+    },
+    {
+      "name": "TBB",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/TBB/TBB.cmake",
+      "url": "https://github.com/oneapi-src/oneTBB/archive/refs/tags/v2021.5.0.zip",
+      "sha256": "83ea786c964a384dd72534f9854b419716f412f9d43c0be88d41874763e7bb47",
+      "filename": "v2021.5.0.zip"
+    },
+    {
+      "name": "ZLIB",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/ZLIB/ZLIB.cmake",
+      "url": "https://github.com/madler/zlib/archive/refs/tags/v1.2.13.zip",
+      "sha256": "c2856951bbf30e30861ace3765595d86ba13f2cf01279d901f6c62258c57f4ff",
+      "filename": "v1.2.13.zip"
+    },
+    {
+      "name": "libnoise",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/libnoise/libnoise.cmake",
+      "url": "https://github.com/SoftFever/Orca-deps-libnoise/archive/refs/tags/1.0.zip",
+      "sha256": "96ffd6cc47898dd8147aab53d7d1b1911b507d9dbaecd5613ca2649468afd8b6",
+      "filename": "1.0.zip"
+    },
+    {
+      "name": "python3",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/python3/python3.cmake",
+      "url": "https://www.python.org/ftp/python/3.12.13/Python-3.12.13.tar.xz",
+      "sha256": "c08bc65a81971c1dd5783182826503369466c7e67374d1646519adf05207b684",
+      "filename": "Python-3.12.13.tar.xz"
+    },
+    {
+      "name": "python3",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/python3/python3.cmake",
+      "url": "https://api.nuget.org/v3-flatcontainer/pythonx86/3.13.16/pythonx86.3.13.16.nupkg",
+      "sha256": "c65cf47664b33286dfc5f2a17303668dd59e057869815ed9b270fb3866c1dd15",
+      "filename": "pythonx86.3.13.16.zip"
+    },
+    {
+      "name": "python3",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/python3/python3.cmake",
+      "url": "https://github.com/python/cpython-source-deps/archive/05301997b2f9590f49c672cf3dfd3d3dfa7ad521.zip",
+      "sha256": "44b15bede52b32f8673a2976621a847258b041243c003e30f4d9a05214785fe5",
+      "filename": "cpython-source-deps-bzip2-1.0.8.zip"
+    },
+    {
+      "name": "python3",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/python3/python3.cmake",
+      "url": "https://github.com/python/cpython-source-deps/archive/cb7a3997059739fe9c63b2819aeda7c6907510ef.zip",
+      "sha256": "586fe469463f5b27b749f9eef1938baa8e8a12030341e96160a371356c2d6759",
+      "filename": "cpython-source-deps-sqlite-3.49.1.0.zip"
+    },
+    {
+      "name": "python3",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/python3/python3.cmake",
+      "url": "https://github.com/python/cpython-source-deps/archive/c6bc0c612605622aaef101a33a751f9de2ecc193.zip",
+      "sha256": "d99882a8f9fd48be0e605e27e3c077e5eaab370f6f52ebcc8ff754480ffdf0bc",
+      "filename": "cpython-source-deps-xz-5.2.5.zip"
+    },
+    {
+      "name": "python3",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/python3/python3.cmake",
+      "url": "https://github.com/python/cpython-source-deps/archive/4dc98e1909830e2bdc2a9cc2236e3c5d5037335b.zip",
+      "sha256": "39d867c083ebc37c77cf03a442f87c0f83db006eb64343bd4a19f1c84c26f50c",
+      "filename": "cpython-source-deps-zlib-1.3.1.zip"
+    },
+    {
+      "name": "python3",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/python3/python3.cmake",
+      "url": "https://github.com/python/cpython-bin-deps/archive/94cb9a1c7feb608adf2b9f8fe2dbd6925ffbf90d.zip",
+      "sha256": "6b0f53490e0dd958708bff32df689cf2163c214147fcb8edb76a403fa6a877ca",
+      "filename": "cpython-bin-deps-libffi-3.4.4.zip"
+    },
+    {
+      "name": "python3",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/python3/python3.cmake",
+      "url": "https://github.com/python/cpython-bin-deps/archive/1174fd43d858425c345b16d631716fb98ba492ea.zip",
+      "sha256": "b741fd1411a36cb899fee2c39b70a4492f4bc1c6e2301d67df32e9754118a63b",
+      "filename": "cpython-bin-deps-openssl-bin-3.0.16.2.zip"
+    },
+    {
+      "name": "uv",
+      "kind": "tool",
+      "platforms": ["win64"],
+      "cmake": "CMakeLists.txt",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-pc-windows-msvc.zip",
+      "sha256": "0cdc5b38fe5a8168ed6a25814f5ba43c21d313dd3187314fccb37b7cec46e021",
+      "filename": "uv-x86_64-pc-windows-msvc.zip",
+      "binary": "uv.exe"
+    },
+    {
+      "name": "wxInspector",
+      "kind": "archive",
+      "platforms": ["win64"],
+      "cmake": "deps/wxInspector/wxInspector.cmake",
+      "url": "https://github.com/Noisyfox/wxInspector/archive/refs/tags/v1.0.0.zip",
+      "sha256": "0ba163956f2d468b19a91b96c5aba66ee9610843ea41dda628ea44cdafde7db7",
+      "filename": "v1.0.0.zip"
+    },
+    {
+      "name": "wxWidgets",
+      "kind": "git",
+      "platforms": ["win64"],
+      "cmake": "deps/wxWidgets/wxWidgets.cmake",
+      "url": "https://github.com/OrcaSlicer/Orca-deps-wxWidgets",
+      "ref": "89844cb1f80b17a5916d5274cd88317cac3e2a3c"
+    }
+  ]
+}

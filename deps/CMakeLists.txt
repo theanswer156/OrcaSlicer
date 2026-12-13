@@ -62,6 +62,11 @@ if (NPROC EQUAL 0)
 endif ()
 
 set(DEP_DOWNLOAD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/DL_CACHE CACHE PATH "Path for downloaded source packages.")
+# The two dependencies fetched with git (wxWidgets, DataChannel) can be pointed at a local
+# checkout instead, so a build machine that cannot reach GitHub does not have to clone them.
+# scripts/conan_deps.py fills this directory from its Conan cache; without one the dependencies
+# clone from GitHub exactly as before.
+set(DEP_GIT_SOURCE_DIR ${DEP_DOWNLOAD_DIR}/git CACHE PATH "Path for local checkouts of the git dependencies.")
 set(FLATPAK FALSE CACHE BOOL "Toggles various build settings for flatpak, like /usr/local in DESTDIR or not building wxwidgets")
 option(SLIC3R_OPENVDB "Build OpenVDB with Blosc and OpenEXR; only SLA hollowing uses them. Must match the main project's SLIC3R_OPENVDB." OFF)
 option(SLIC3R_CAD "Build the SolveSpace solver and the OCCT toolkits (TKFillet, TKOffset, TKBool) the parametric Design/CAD tab needs. Must match the main project's SLIC3R_CAD." ON)
@@ -153,6 +158,7 @@ endif ()
 message(STATUS "OrcaSlicer deps DESTDIR: ${DESTDIR} ${DESTDIR_MSG}")
 message(STATUS "OrcaSlicer download dir for source packages: ${DEP_DOWNLOAD_DIR}")
 message(STATUS "OrcaSlicer deps debug build: ${DEP_DEBUG}")
+message(STATUS "OrcaSlicer local checkouts of git dependencies: ${DEP_GIT_SOURCE_DIR}")
 
 find_package(Git REQUIRED)
 
